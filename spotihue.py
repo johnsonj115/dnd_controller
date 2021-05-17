@@ -5,7 +5,18 @@ from qhue import Bridge
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
+#Spotify Authentication
+sp = spotipy.Spotify(auth_manager=SpotifyOAuth(client_id="9177f3d0cfc64042a487ccc9533b0336",
+                                               client_secret="308a8af4addb45bda49e129791dfd3d7",
+                                               redirect_uri="http://localhost:8888/callback",
+                                               scope="user-read-playback-state,user-modify-playback-state",
+                                               cache_path="/home/pi/cache"))
 
+#Hue Api Key
+api_user = "f-6TI1mvYk12fDAJKn-lt8kOiG4zIZqNQOXWhW4B"
+b = Bridge("192.168.1.101", api_user)
+lights = b.lights
+groups = b.groups
 
 #Setup Light Control
 GPIO.setmode(GPIO.BOARD)
