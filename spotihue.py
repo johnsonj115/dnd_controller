@@ -144,10 +144,10 @@ def button_skip(channel):
 #     sp.previous_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
 #     time.sleep(0.2)
 
-def button_power_off
-    print ("Shut Down")
-    time.sleep(2)
-    os.system("sudo shutdown now")
+# def button_power_off():
+#     print ("Shut Down")
+#     time.sleep(2)
+#     os.system("sudo shutdown now")
 
 #Light Control Events
 GPIO.add_event_detect(3, GPIO.RISING, callback=button_normal_reset, bouncetime=200)
@@ -176,6 +176,6 @@ GPIO.add_event_detect(22, GPIO.RISING, callback=button_skip, bouncetime=200)
 #Loop to keep program running and clean GPIO
 try:
     while True:
-        time.sleep(.01)
+        time.sleep(.5)
 except KeyboardInterrupt:
     GPIO.cleanup()
