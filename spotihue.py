@@ -73,7 +73,7 @@ def button_off(channel):
 def button_dim_75(channel):
     print ("GPIO 7 Pressed")
     groups(6, 'action', on=True, scene="XTxhM7VPbJTllFi")
-    time.sleep(2)
+    time.sleep(1)
     groups(6, 'action', bri=190, transitiontime=25)
 
 def button_dim_50(channel):
@@ -95,60 +95,61 @@ def button_red(channel):
 def button_combat(channel):
     print("15 Pressed")
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:7oSgyTQSblSA0K5l9sXsDP")
-    time.sleep(0.2)
+    time.sleep(1)
 
 #General Background
 def button_background(channel):
     print("16 Pressed")
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:0cunNjgONCVLqn2utcygml")
-    time.sleep(0.2)
+    time.sleep(1)
 
 #Tavern Playlist
 def button_tavern(channel):
     print("18 Pressed")
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:6kN4WBNUyO2jKCnwQfSgpL")
-    time.sleep(0.2)
+    time.sleep(1)
 
 #Winter Travel Playlist
 def button_winter_travel(channel):
     print("19 Pressed")
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:19fblWorZq3CdvSTHL0xfU")
-    time.sleep(0.2)
+    time.sleep(1)
 
 #Elven/Fey Forest Playlist
 def button_elfey(channel):
     print("21 Pressed")
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:3BExVHC239QUifHdXwPeNu")
+    time.sleep(1)
 
 #Skip Track
 def button_skip(channel):
     print("GPIO 22 Pressed")
     sp.next_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
-    time.sleep(0.2)
+    time.sleep(1)
 
 # #Future Develpment
 # #Play
 # def button_play(channel):
 #     print ("GPIO 23 Pressed")
 #     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
-#     time.sleep(0.2)
+#     time.sleep(1)
 #
 # #Pause
 # def button_pause(channel):
 #     print ("GPIO 24 Pressed")
 #     sp.pause_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
-#     time.sleep(0.2)
+#     time.sleep(1)
 #
 # #Previous Track
 # def button_prev(channel):
 #     print ("GPIO 26 Pressed")
 #     sp.previous_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
-#     time.sleep(0.2)
+#     time.sleep(1)
 #
 # #Shutdown RPI
 # def button_power_off(channel):
 #     print ("Shut Down")
-#     time.sleep(2)
+#     time.sleep(1)
 #     os.system("sudo shutdown now")
 
 #Light Control Events
@@ -178,6 +179,6 @@ GPIO.add_event_detect(22, GPIO.RISING, callback=button_skip, bouncetime=200)
 #Loop to keep program running and clean GPIO
 try:
     while True:
-        time.sleep(.5)
+        time.sleep(1)
 except KeyboardInterrupt:
     GPIO.cleanup()
