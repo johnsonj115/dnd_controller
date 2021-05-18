@@ -6,14 +6,8 @@ import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
 import threading
-import os
 
-client_id = os.environ.get("SPOTIFY_CLIENT_ID")
-client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
-redirect_url = os.environ.get("SPOTIFY_REDIRECT_URI")
-api_user = os.environ.get("HUE_API_KEY")
-cache_path = os.environ.get("CACHE_PATH")
-bridge_ip = os.environ.get("BRIDGE_IP")
+from config import *
 
 #Spotify Authentication
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(client_id=client_id,

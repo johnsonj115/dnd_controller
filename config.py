@@ -1,0 +1,6 @@
+client_id='your-spotify-client-id'
+client_secret='your-spotify-client-secret'
+redirect_url='your-app-redirect-url'
+api_user='your-hue-api-key'
+bridge_ip='your-bridge-ip'
+cache_path='your-cache-path'
