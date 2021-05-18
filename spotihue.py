@@ -147,28 +147,29 @@ def button_skip(channel):
 #     os.system("sudo shutdown now")
 
 #Light Control Events
-GPIO.add_event_detect(3, GPIO.RISING, callback=button_normal_reset, bouncetime=200)
-GPIO.add_event_detect(5, GPIO.RISING, callback=button_off, bouncetime=200)
-GPIO.add_event_detect(7, GPIO.RISING, callback=button_dim_75, bouncetime=200)
-GPIO.add_event_detect(8, GPIO.RISING, callback=button_dim_50, bouncetime=200)
-GPIO.add_event_detect(10, GPIO.RISING, callback=button_blue, bouncetime=200)
-GPIO.add_event_detect(11, GPIO.RISING, callback=button_red, bouncetime=200)
+GPIO.add_event_detect(3, GPIO.FALLING, callback=button_normal_reset, bouncetime=200)
+GPIO.add_event_detect(5, GPIO.FALLING, callback=button_off, bouncetime=200)
+GPIO.add_event_detect(7, GPIO.FALLING, callback=button_dim_75, bouncetime=200)
+GPIO.add_event_detect(8, GPIO.FALLING, callback=button_dim_50, bouncetime=200)
+GPIO.add_event_detect(10, GPIO.FALLING, callback=button_blue, bouncetime=200)
+GPIO.add_event_detect(11, GPIO.FALLING, callback=button_red, bouncetime=200)
 
 #Music Control Events
-GPIO.add_event_detect(15, GPIO.RISING, callback=button_combat, bouncetime=200)
-GPIO.add_event_detect(16, GPIO.RISING, callback=button_background, bouncetime=200)
-GPIO.add_event_detect(18, GPIO.RISING, callback=button_tavern, bouncetime=200)
-GPIO.add_event_detect(19, GPIO.RISING, callback=button_winter_travel, bouncetime=200)
-GPIO.add_event_detect(21, GPIO.RISING, callback=button_elfey, bouncetime=200)
-GPIO.add_event_detect(22, GPIO.RISING, callback=button_skip, bouncetime=200)
+GPIO.add_event_detect(15, GPIO.FALLING, callback=button_combat, bouncetime=200)
+GPIO.add_event_detect(16, GPIO.FALLING, callback=button_background, bouncetime=200)
+GPIO.add_event_detect(18, GPIO.FALLING, callback=button_tavern, bouncetime=200)
+GPIO.add_event_detect(19, GPIO.FALLING, callback=button_winter_travel, bouncetime=200)
+GPIO.add_event_detect(21, GPIO.FALLING, callback=button_elfey, bouncetime=200)
+GPIO.add_event_detect(22, GPIO.FALLING, callback=button_skip, bouncetime=200)
+
 
 # Future Development
-# GPIO.add_event_detect(23, GPIO.RISING, callback=button_pause, bouncetime=200)
-# GPIO.add_event_detect(24, GPIO.RISING, callback=button_play, bouncetime=200)
-# GPIO.add_event_detect(26, GPIO.RISING, callback=button_prev, bouncetime=200)
+# GPIO.add_event_detect(23, GPIO.FALLING, callback=button_pause, bouncetime=200)
+# GPIO.add_event_detect(24, GPIO.FALLING, callback=button_play, bouncetime=200)
+# GPIO.add_event_detect(26, GPIO.FALLING, callback=button_prev, bouncetime=200)
 
 # Power Control
-# GPIO.add_event_detect(<PIN>, GPIO.RISING, callback=button_prev, bouncetime=200)
+# GPIO.add_event_detect(<PIN>, GPIO.FALLING, callback=button_prev, bouncetime=200)
 
 #Loop to keep program running and clean GPIO
 try:

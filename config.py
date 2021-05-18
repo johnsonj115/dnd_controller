@@ -11,5 +11,4 @@ device_id_code='you-spotify-playback-device-id'
 #define hue and spotify urls here
 #rename to whatever makes sense, just be sure to change in 'spoithue.py' where appropriate
 hue_1='change-lights-action-1'
-
-spot-1='change-playback-action-1'
+spot_1='change-playback-action-1'
