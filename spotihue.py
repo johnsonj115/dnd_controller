@@ -5,7 +5,35 @@ from qhue import Bridge
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
+import threading
+import os
 
+client_id = os.environ.get("SPOTIFY_CLIENT_ID")
+client_secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
+redirect_url = os.environ.get("SPOTIFY_REDIRECT_URI")
+api_user = os.environ.get("HUE_API_KEY")
+
+#Spotify Authentication
+sp = spotipy.Spotify(auth_manager=SpotifyOAuth(client_id=client_id,
+                                               client_secret=client_secret,
+                                               redirect_uri=redirect_url,
+                                               scope="user-read-playback-state,user-modify-playback-state",
+                                               cache_path="/home/pi/cache"))
+
+#Connect to Hue Bridge
+b = Bridge("192.168.1.101", api_user)
+lights = b.lights
+groups = b.groups
+
+#Uncomment for debugging
+def sys_run():
+    threading.Timer(5.0, sys_run).start()
+    print ("App Running")
+
+sys_run()
+
+#Suppress pin 3 and 5 warnings
+GPIO.setwarnings(False)
 
 #Setup Light Control
 GPIO.setmode(GPIO.BOARD)
@@ -21,12 +49,16 @@ GPIO.setup(15, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(16, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(18, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(19, GPIO.IN, pull_up_down=GPIO.PUD_UP)
-#Future Development
 GPIO.setup(21, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(22, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+#Future Development
 #GPIO.setup(23, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 #GPIO.setup(24, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 #GPIO.setup(26, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+#Power Control
+#GPIO.setup(<PIN>, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 #Control Lights
 def button_normal_reset(channel):
@@ -82,35 +114,40 @@ def button_winter_travel(channel):
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:19fblWorZq3CdvSTHL0xfU")
     time.sleep(0.2)
 
-#Future Develpment
- def button_elfey(channel):
+def button_elfey(channel):
     print("21 Pressed")
     # Elven/Fey Forest Playlist
     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:3BExVHC239QUifHdXwPeNu")
-#
+
+def button_skip(channel):
+    # Skip Track
+    print("GPIO 22 Pressed")
+    sp.next_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
+    time.sleep(0.2)
+
+# Future Develpment
 # def button_play(channel):
 #     #Play
-#     print ("GPIO 22 Pressed")
+#     print ("GPIO 23 Pressed")
 #     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
 #     time.sleep(0.2)
 #
 # def button_pause(channel):
 #     # Pause
-#     print ("GPIO 23 Pressed")
+#     print ("GPIO 24 Pressed")
 #     sp.pause_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
 #     time.sleep(0.2)
-#
-def button_skip(channel):
-    # Skip Track
-    print ("GPIO 22 Pressed")
-    sp.next_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
-    time.sleep(0.2)
 #
 # def button_prev(channel):
 #     # Previous Track
 #     print ("GPIO 26 Pressed")
 #     sp.previous_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
 #     time.sleep(0.2)
+
+def button_power_off
+    print ("Shut Down")
+    time.sleep(2)
+    os.system("sudo shutdown now")
 
 #Light Control Events
 GPIO.add_event_detect(3, GPIO.RISING, callback=button_normal_reset, bouncetime=200)
@@ -127,9 +164,14 @@ GPIO.add_event_detect(18, GPIO.RISING, callback=button_tavern, bouncetime=200)
 GPIO.add_event_detect(19, GPIO.RISING, callback=button_winter_travel, bouncetime=200)
 GPIO.add_event_detect(21, GPIO.RISING, callback=button_elfey, bouncetime=200)
 GPIO.add_event_detect(22, GPIO.RISING, callback=button_skip, bouncetime=200)
+
+#Future Development
 # GPIO.add_event_detect(23, GPIO.RISING, callback=button_pause, bouncetime=200)
 # GPIO.add_event_detect(24, GPIO.RISING, callback=button_play, bouncetime=200)
 # GPIO.add_event_detect(26, GPIO.RISING, callback=button_prev, bouncetime=200)
+
+#Power Control
+# GPIO.add_event_detect(<PIN>, GPIO.RISING, callback=button_prev, bouncetime=200)
 
 #Loop to keep program running and clean GPIO
 try:
