@@ -88,56 +88,56 @@ def button_red(channel):
 #Combat Playlist
 def button_combat(channel):
     print("15 Pressed")
-    sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:7oSgyTQSblSA0K5l9sXsDP")
+    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:7oSgyTQSblSA0K5l9sXsDP")
     time.sleep(1)
 
 #General Background
 def button_background(channel):
     print("16 Pressed")
-    sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:0cunNjgONCVLqn2utcygml")
+    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:0cunNjgONCVLqn2utcygml")
     time.sleep(1)
 
 #Tavern Playlist
 def button_tavern(channel):
     print("18 Pressed")
-    sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:6kN4WBNUyO2jKCnwQfSgpL")
+    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:6kN4WBNUyO2jKCnwQfSgpL")
     time.sleep(1)
 
 #Winter Travel Playlist
 def button_winter_travel(channel):
     print("19 Pressed")
-    sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:19fblWorZq3CdvSTHL0xfU")
+    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:19fblWorZq3CdvSTHL0xfU")
     time.sleep(1)
 
 #Elven/Fey Forest Playlist
 def button_elfey(channel):
     print("21 Pressed")
-    sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a', context_uri="spotify:playlist:3BExVHC239QUifHdXwPeNu")
+    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:3BExVHC239QUifHdXwPeNu")
     time.sleep(1)
 
 #Skip Track
 def button_skip(channel):
     print("GPIO 22 Pressed")
-    sp.next_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
+    sp.next_track(device_id=device_id_code)
     time.sleep(1)
 
 # #Future Develpment
 # #Play
 # def button_play(channel):
 #     print ("GPIO 23 Pressed")
-#     sp.start_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
+#     sp.start_playback(device_id=device_id_code)
 #     time.sleep(1)
 #
 # #Pause
 # def button_pause(channel):
 #     print ("GPIO 24 Pressed")
-#     sp.pause_playback(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
+#     sp.pause_playback(device_id=device_id_code)
 #     time.sleep(1)
 #
 # #Previous Track
 # def button_prev(channel):
 #     print ("GPIO 26 Pressed")
-#     sp.previous_track(device_id='1bb67ad3549984dab43fc37398e0107dcc64ee9a')
+#     sp.previous_track(device_id=device_id_code)
 #     time.sleep(1)
 #
 # #Shutdown RPI
