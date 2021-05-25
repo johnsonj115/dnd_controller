@@ -9,6 +9,8 @@ import threading
 
 from config import *
 
+import schedule
+
 #Spotify Authentication
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(client_id=client_id,
                                                client_secret=client_secret,
@@ -26,6 +28,14 @@ def sys_run():
     print ("App Running")
 
 sys_run()
+
+#Flash lights at time for break reminder
+def break_lights():
+    groups(6, 'action', on=False, scene="XTxhM7VPbJTllFi")
+    time.sleep(.5)
+    groups(6, 'action', on=True, scene="XTxhM7VPbJTllFi")
+
+schedule.every()tuesday.at("21:00").do(break_lights)
 
 #Suppress pin 3 and 5 warnings
 GPIO.setwarnings(False)
@@ -174,6 +184,7 @@ GPIO.add_event_detect(22, GPIO.FALLING, callback=button_skip, bouncetime=200)
 #Loop to keep program running and clean GPIO
 try:
     while True:
+        schedule.run_pending()
         time.sleep(1)
 except KeyboardInterrupt:
     GPIO.cleanup()
