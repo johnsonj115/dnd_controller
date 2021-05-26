@@ -1,15 +1,14 @@
 import RPi.GPIO as GPIO
 import time
+import threading
+import schedule
+
 from qhue import Bridge
 
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
 
-import threading
-
 from config import *
-
-import schedule
 
 #Spotify Authentication
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(client_id=client_id,
@@ -31,11 +30,12 @@ sys_run()
 
 #Flash lights at time for break reminder
 def break_lights():
-    groups(6, 'action', on=False, scene="XTxhM7VPbJTllFi")
-    time.sleep(.5)
-    groups(6, 'action', on=True, scene="XTxhM7VPbJTllFi")
+    i = 0
+    while i < 2:
+        groups(6, 'action', action="select")
+        time.sleep(1)
 
-schedule.every()tuesday.at("21:00").do(break_lights)
+schedule.every().tuesday.at(break_time).do(break_lights)
 
 #Suppress pin 3 and 5 warnings
 GPIO.setwarnings(False)
@@ -67,67 +67,67 @@ GPIO.setup(22, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 #Control Lights
 def button_normal_reset(channel):
-    print ("GPIO 3 Pressed")
-    groups(6, 'action', on=True, scene="XTxhM7VPbJTllFi", transitiontime=25)
+    #print ("GPIO 3 Pressed")
+    groups(6, 'action', on=True, scene=normal, transitiontime=25)
 
 def button_off(channel):
-    print ("GPIO 5 Pressed")
+    #print ("GPIO 5 Pressed")
     groups(6, 'action', on=False)
 
 def button_dim_75(channel):
-    print ("GPIO 7 Pressed")
-    groups(6, 'action', on=True, scene="XTxhM7VPbJTllFi")
+    #print ("GPIO 7 Pressed")
+    groups(6, 'action', on=True, scene=normal)
     time.sleep(1)
     groups(6, 'action', bri=190, transitiontime=25)
 
 def button_dim_50(channel):
-    print ("GPIO 8 Pressed")
-    groups(6, 'action', on=True, scene="XTxhM7VPbJTllFi")
+    #print ("GPIO 8 Pressed")
+    groups(6, 'action', on=True, scene=normal)
     time.sleep(1)
     groups(6, 'action', bri=127, transitiontime=25)
 
 def button_blue(channel):
-    print ("GPIO 10 Pressed")
-    groups(6, 'action', on=True, scene="02n9oSzXAzrkERr", transitiontime=25)
+    #print ("GPIO 10 Pressed")
+    groups(6, 'action', on=True, scene=blue, transitiontime=25)
 
 def button_red(channel):
-    print ("GPIO 11 Pressed")
-    groups(6, 'action', on=True, scene="-AQrgsqNK8XYFFO", transitiontime=25)
+    #print ("GPIO 11 Pressed")
+    groups(6, 'action', on=True, scene=red, transitiontime=25)
 
 #Control Music
 #Combat Playlist
 def button_combat(channel):
-    print("15 Pressed")
-    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:7oSgyTQSblSA0K5l9sXsDP")
+    #print("GPIO 15 Pressed")
+    sp.start_playback(device_id=device_id_code, context_uri=combat)
     time.sleep(1)
 
 #General Background
 def button_background(channel):
-    print("16 Pressed")
-    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:0cunNjgONCVLqn2utcygml")
+    #print("GPIO 16 Pressed")
+    sp.start_playback(device_id=device_id_code, context_uri=background)
     time.sleep(1)
 
 #Tavern Playlist
 def button_tavern(channel):
-    print("18 Pressed")
-    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:6kN4WBNUyO2jKCnwQfSgpL")
+    #print("GPIO 18 Pressed")
+    sp.start_playback(device_id=device_id_code, context_uri=tavern)
     time.sleep(1)
 
 #Winter Travel Playlist
 def button_winter_travel(channel):
-    print("19 Pressed")
-    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:19fblWorZq3CdvSTHL0xfU")
+    #print("GPIO 19 Pressed")
+    sp.start_playback(device_id=device_id_code, context_uri=winter_travel)
     time.sleep(1)
 
 #Elven/Fey Forest Playlist
 def button_elfey(channel):
-    print("21 Pressed")
-    sp.start_playback(device_id=device_id_code, context_uri="spotify:playlist:3BExVHC239QUifHdXwPeNu")
+    #print("GPIO 21 Pressed")
+    sp.start_playback(device_id=device_id_code, context_uri=fey_forest)
     time.sleep(1)
 
 #Skip Track
 def button_skip(channel):
-    print("GPIO 22 Pressed")
+    #print("GPIO 22 Pressed")
     sp.next_track(device_id=device_id_code)
     time.sleep(1)
 
@@ -171,7 +171,6 @@ GPIO.add_event_detect(18, GPIO.FALLING, callback=button_tavern, bouncetime=200)
 GPIO.add_event_detect(19, GPIO.FALLING, callback=button_winter_travel, bouncetime=200)
 GPIO.add_event_detect(21, GPIO.FALLING, callback=button_elfey, bouncetime=200)
 GPIO.add_event_detect(22, GPIO.FALLING, callback=button_skip, bouncetime=200)
-
 
 # Future Development
 # GPIO.add_event_detect(23, GPIO.FALLING, callback=button_pause, bouncetime=200)
