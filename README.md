@@ -11,3 +11,5 @@
 - May need to adjust Spotify scopes for different commands. Read Spotify API docs for more information.
 
 - The first run and Spotify button press should open a webpage for you to sign into your Spotify account. If a "cache" file exists, everything should work now. 
+
+    -Make sure that you specify the correct cache path. I typically use "/home/pi/cache". NOT including the leading "/" will give an error "Couldn't write token to cache at: home/pi/cache" and the code will not work effectively. 
