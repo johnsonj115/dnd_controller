@@ -63,15 +63,14 @@ GPIO.setup(18, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(19, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(21, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(22, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+# Play/Pause & Skip
 GPIO.setup(23, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(24, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 # Power Off
 GPIO.setup(26, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
-
-# Future Development
-# GPIO.setup(<PIN>, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 # Control Lights
 def button_normal_reset(channel):
@@ -111,15 +110,9 @@ def button_red(channel):
 # #Make lights flicker like candle/fire
 # def button_candle(channel):
 #     print("Flicker")
-#     # time.sleep(1)
-#     # lights(5, 'state', bri=random.randint(50, 250))
-#     # time.sleep(1)
-#     # lights(6, 'state', bri=random.randint(50, 250))
-#     # time.sleep(1)
-#     # lights(7, 'state', bri=random.randint(50, 250))
-#     # time.sleep(1)
-#     # lights(8, 'state', bri=random.randint(50, 250))
-#     lights(random.randint(5, 8), 'state', bri=random.randint(50, 250))
+#     lights(random.randint(5, 6), 'state', bri=random.randint(50, 250))
+#     time.sleep(random.random())
+#     lights(random.randint(7, 8), 'state', bri=random.randint(50, 250)
 #     time.sleep(random.random())
 
 
@@ -160,8 +153,8 @@ def button_elfey(channel):
 
 
 # Church/Shrine
-def button_new_playlist(channel):
-    print("GPIO 21 Pressed")
+def button_church_shrine(channel):
+    print("GPIO 22 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=church_shrine)
     time.sleep(1)
 
@@ -205,7 +198,7 @@ GPIO.add_event_detect(16, GPIO.FALLING, callback=button_background, bouncetime=2
 GPIO.add_event_detect(18, GPIO.FALLING, callback=button_tavern, bouncetime=200)
 GPIO.add_event_detect(19, GPIO.FALLING, callback=button_winter_travel, bouncetime=200)
 GPIO.add_event_detect(21, GPIO.FALLING, callback=button_elfey, bouncetime=200)
-GPIO.add_event_detect(22, GPIO.FALLING, callback=button_new_playlist, bouncetime=200)
+GPIO.add_event_detect(22, GPIO.FALLING, callback=button_church_shrine, bouncetime=200)
 
 # Play/Pause & Skip
 GPIO.add_event_detect(23, GPIO.FALLING, callback=button_play_pause, bouncetime=200)
@@ -214,13 +207,10 @@ GPIO.add_event_detect(24, GPIO.FALLING, callback=button_skip, bouncetime=200)
 # Power Off
 GPIO.add_event_detect(26, GPIO.FALLING, callback=button_power_off, bouncetime=200)
 
-# Future Development
-# GPIO.add_event_detect(<PIN>, GPIO.FALLING, callback=button_prev, bouncetime=200)
-
 # Loop to keep program running and clean GPIO
 try:
     while True:
         schedule.run_pending()
-        time.sleep(1)
+#        time.sleep(1)
 except KeyboardInterrupt:
     GPIO.cleanup()
