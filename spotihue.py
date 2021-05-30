@@ -64,6 +64,10 @@ GPIO.setup(19, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(21, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(22, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 GPIO.setup(23, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(24, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+# Power Off
+GPIO.setup(26, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 
 # Future Development
@@ -155,37 +159,37 @@ def button_elfey(channel):
     time.sleep(1)
 
 
+# Church/Shrine
+def button_new_playlist(channel):
+    print("GPIO 21 Pressed")
+    sp.start_playback(device_id=device_id_code, context_uri=church_shrine)
+    time.sleep(1)
+
+
+# Play
+def button_play_pause(channel):
+    print("GPIO 23 Pressed")
+    if sp.currently_playing()['is_playing'] == False:
+        sp.start_playback(device_id=device_id_code)
+        time.sleep(1)
+    else:
+        sp.pause_playback(device_id=device_id_code)
+        time.sleep(1)
+
+
 # Skip Track
 def button_skip(channel):
-    print("GPIO 22 Pressed")
+    print("GPIO 24 Pressed")
     sp.next_track(device_id=device_id_code)
     time.sleep(1)
 
 
 # Shutdown RPI
 def button_power_off(channel):
-    print("Shut Down")
+    print("GPIO 26 Pressed")
     time.sleep(1)
     # os.system("sudo shutdown now")
 
-
-# #Play
-# def button_play(channel):
-#     print ("GPIO <> Pressed")
-#     sp.start_playback(device_id=device_id_code)
-#     time.sleep(1)
-#
-# #Pause
-# def button_pause(channel):
-#     print ("GPIO <> Pressed")
-#     sp.pause_playback(device_id=device_id_code)
-#     time.sleep(1)
-#
-# #Previous Track
-# def button_prev(channel):
-#     print ("GPIO <> Pressed")
-#     sp.previous_track(device_id=device_id_code)
-#     time.sleep(1)
 
 # Light Control Events
 GPIO.add_event_detect(3, GPIO.FALLING, callback=button_normal_reset, bouncetime=200)
@@ -201,8 +205,14 @@ GPIO.add_event_detect(16, GPIO.FALLING, callback=button_background, bouncetime=2
 GPIO.add_event_detect(18, GPIO.FALLING, callback=button_tavern, bouncetime=200)
 GPIO.add_event_detect(19, GPIO.FALLING, callback=button_winter_travel, bouncetime=200)
 GPIO.add_event_detect(21, GPIO.FALLING, callback=button_elfey, bouncetime=200)
-GPIO.add_event_detect(22, GPIO.FALLING, callback=button_skip, bouncetime=200)
-GPIO.add_event_detect(23, GPIO.FALLING, callback=button_power_off, bouncetime=200)
+GPIO.add_event_detect(22, GPIO.FALLING, callback=button_new_playlist, bouncetime=200)
+
+# Play/Pause & Skip
+GPIO.add_event_detect(23, GPIO.FALLING, callback=button_play_pause, bouncetime=200)
+GPIO.add_event_detect(24, GPIO.FALLING, callback=button_skip, bouncetime=200)
+
+# Power Off
+GPIO.add_event_detect(26, GPIO.FALLING, callback=button_power_off, bouncetime=200)
 
 # Future Development
 # GPIO.add_event_detect(<PIN>, GPIO.FALLING, callback=button_prev, bouncetime=200)
