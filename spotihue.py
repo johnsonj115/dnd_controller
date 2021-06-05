@@ -36,13 +36,11 @@ lights = b.lights
 
 # Flash lights at time for break reminder
 def break_lights():
-    i = 0
-    while i < 2:
-        groups(6, 'action', alert="select")
-        time.sleep(1)
+    groups(6, 'action', alert="select")
 
 
 schedule.every().tuesday.at(break_time).do(break_lights)
+schedule.every().wednesday.at(break_time).do(break_lights)
 
 # Suppress pin 3 and 5 warnings
 GPIO.setwarnings(False)
@@ -73,88 +71,79 @@ GPIO.setup(26, GPIO.IN, pull_up_down=GPIO.PUD_UP)
 
 
 # Control Lights
-def button_normal_reset(channel):
+def button_3(channel):
     # print("GPIO 3 Pressed")
     groups(6, 'action', on=True, scene=normal, transitiontime=25)
 
 
-def button_off(channel):
+def button_5(channel):
     # print("GPIO 5 Pressed")
     groups(6, 'action', on=False)
 
 
-def button_dim_75(channel):
+def button_7(channel):
     # print("GPIO 7 Pressed")
     groups(6, 'action', on=True, scene=normal)
     time.sleep(.5)
     groups(6, 'action', bri=190, transitiontime=25)
 
 
-def button_dim_50(channel):
+def button_8(channel):
     # print("GPIO 8 Pressed")
     groups(6, 'action', on=True, scene=normal)
     time.sleep(.5)
     groups(6, 'action', bri=127, transitiontime=25)
 
 
-def button_blue(channel):
+def button_10(channel):
     # print("GPIO 10 Pressed")
     groups(6, 'action', on=True, scene=blue, transitiontime=25)
 
 
-def button_red(channel):
+def button_11(channel):
     # print("GPIO 11 Pressed")
     groups(6, 'action', on=True, scene=red, transitiontime=25)
 
 
-# #Make lights flicker like candle/fire
-# def button_candle(channel):
-#     print("Flicker")
-#     lights(random.randint(5, 6), 'state', bri=random.randint(50, 250))
-#     time.sleep(random.random())
-#     lights(random.randint(7, 8), 'state', bri=random.randint(50, 250)
-#     time.sleep(random.random())
-
-
 # Control Music
 # Combat Playlist
-def button_combat(channel):
+def button_15(channel):
     # print("GPIO 15 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=combat)
 
 
 # General Background
-def button_background(channel):
+def button_16(channel):
     # print("GPIO 16 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=background)
 
 
 # Tavern Playlist
-def button_tavern(channel):
+def button_18(channel):
     # print("GPIO 18 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=tavern)
 
 
 # Winter Travel Playlist
-def button_winter_travel(channel):
+def button_19(channel):
     # print("GPIO 19 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=winter_travel)
 
 
 # Elven/Fey Forest Playlist
-def button_elfey(channel):
+def button_21(channel):
     # print("GPIO 21 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=fey_forest)
 
 
-# Church/Shrine
-def button_church_shrine(channel):
+# Church/Shrine Playlist
+def button_22(channel):
     # print("GPIO 22 Pressed")
     sp.start_playback(device_id=device_id_code, context_uri=church_shrine)
 
 
-# Play
-def button_play_pause(channel):
+# Play/Pause
+def button_23(channel):
     # print("GPIO 23 Pressed")
     if not sp.currently_playing()['is_playing']:
         sp.start_playback(device_id=device_id_code)
@@ -163,40 +152,40 @@ def button_play_pause(channel):
 
 
 # Skip Track
-def button_skip(channel):
+def button_24(channel):
     # print("GPIO 24 Pressed")
     sp.next_track(device_id=device_id_code)
 
 
 # Shutdown RPI
-def button_power_off(channel):
+def button_26(channel):
     # print("GPIO 26 Pressed")
     time.sleep(1)
     os.system("sudo shutdown -h now")
 
 
 # Light Control Events
-GPIO.add_event_detect(3, GPIO.FALLING, callback=button_normal_reset, bouncetime=200)
-GPIO.add_event_detect(5, GPIO.FALLING, callback=button_off, bouncetime=200)
-GPIO.add_event_detect(7, GPIO.FALLING, callback=button_dim_75, bouncetime=200)
-GPIO.add_event_detect(8, GPIO.FALLING, callback=button_dim_50, bouncetime=200)
-GPIO.add_event_detect(10, GPIO.FALLING, callback=button_blue, bouncetime=200)
-GPIO.add_event_detect(11, GPIO.FALLING, callback=button_red, bouncetime=200)
+GPIO.add_event_detect(3, GPIO.FALLING, callback=button_3, bouncetime=200)
+GPIO.add_event_detect(5, GPIO.FALLING, callback=button_5, bouncetime=200)
+GPIO.add_event_detect(7, GPIO.FALLING, callback=button_7, bouncetime=200)
+GPIO.add_event_detect(8, GPIO.FALLING, callback=button_8, bouncetime=200)
+GPIO.add_event_detect(10, GPIO.FALLING, callback=button_10, bouncetime=200)
+GPIO.add_event_detect(11, GPIO.FALLING, callback=button_11, bouncetime=200)
 
 # Music Control Events
-GPIO.add_event_detect(15, GPIO.FALLING, callback=button_combat, bouncetime=200)
-GPIO.add_event_detect(16, GPIO.FALLING, callback=button_background, bouncetime=200)
-GPIO.add_event_detect(18, GPIO.FALLING, callback=button_tavern, bouncetime=200)
-GPIO.add_event_detect(19, GPIO.FALLING, callback=button_winter_travel, bouncetime=200)
-GPIO.add_event_detect(21, GPIO.FALLING, callback=button_elfey, bouncetime=200)
-GPIO.add_event_detect(22, GPIO.FALLING, callback=button_church_shrine, bouncetime=200)
+GPIO.add_event_detect(15, GPIO.FALLING, callback=button_15, bouncetime=200)
+GPIO.add_event_detect(16, GPIO.FALLING, callback=button_16, bouncetime=200)
+GPIO.add_event_detect(18, GPIO.FALLING, callback=button_18, bouncetime=200)
+GPIO.add_event_detect(19, GPIO.FALLING, callback=button_19, bouncetime=200)
+GPIO.add_event_detect(21, GPIO.FALLING, callback=button_21, bouncetime=200)
+GPIO.add_event_detect(22, GPIO.FALLING, callback=button_22, bouncetime=200)
 
 # Play/Pause & Skip
-GPIO.add_event_detect(23, GPIO.FALLING, callback=button_play_pause, bouncetime=200)
-GPIO.add_event_detect(24, GPIO.FALLING, callback=button_skip, bouncetime=200)
+GPIO.add_event_detect(23, GPIO.FALLING, callback=button_23, bouncetime=200)
+GPIO.add_event_detect(24, GPIO.FALLING, callback=button_24, bouncetime=200)
 
 # Power Off
-GPIO.add_event_detect(26, GPIO.FALLING, callback=button_power_off, bouncetime=200)
+GPIO.add_event_detect(26, GPIO.FALLING, callback=button_26, bouncetime=200)
 
 # Loop to keep program running and clean GPIO
 try:
