@@ -1,3 +1,5 @@
+Use this project to control music and lighting during a Dungeons and Dragons session. I use a raspberry pi zero enclosed in a 3D printed box with physical buttons.
+
 - Generate a username for Hue API, and generate a client id, client secret key for Spotify.
 
 - Set redirect url according to Spotify directions.
