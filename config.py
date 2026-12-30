@@ -1,17 +1,27 @@
-client_id='your-spotify-client-id'
-client_secret='your-spotify-client-secret'
-redirect_url='your-app-redirect-url'
-api_user='your-hue-api-key'
-bridge_ip='your-bridge-ip'
-cache_path='your-cache-path'
+#spotify credentials
+client_id=""
+client_secret=""
+redirect_url=""
 
-#define id of device to play spotify from
-device_id_code='you-spotify-playback-device-id'
+#hue credentials
+api_user=""
+bridge_ip=""
+cache_path=""
 
-#define hue and spotify urls here
-#rename to whatever makes sense, just be sure to change in 'spoithue.py' where appropriate
-hue_1='change-lights-action-1'
-spot_1='change-playback-action-1'
+#spotify device code
+device_id_code = ""
 
-#set time for lights to flash as a reminder
-break_time='time-for-break'
+#hue scenes
+normal = ""
+blue = ""
+red = ""
+
+#spotify track/playlist url
+combat = ""
+background = ""
+tavern = ""
+winter_travel = ""
+fey_forest = ""
+church_shrine = ""
+
+break_time=""
